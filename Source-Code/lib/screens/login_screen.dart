@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'forgot_password_screen.dart';
+import 'signup_screen.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, required this.onLoginSuccess});
 
@@ -116,13 +119,42 @@ class _LoginScreenState extends State<LoginScreen> {
                             return null;
                           },
                         ),
-                        const SizedBox(height: 24),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const ForgotPasswordScreen(),
+                                ),
+                              );
+                            },
+                            child: const Text('Forgot Password?'),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
                         FilledButton(
                           onPressed: _submit,
                           style: FilledButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 14),
                           ),
                           child: const Text('Login'),
+                        ),
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => SignupScreen(
+                                  onSignupSuccess: () {
+                                    Navigator.of(context).pop();
+                                    widget.onLoginSuccess();
+                                  },
+                                ),
+                              ),
+                            );
+                          },
+                          child: const Text("Don't have an account? Sign Up"),
                         ),
                       ],
                     ),
